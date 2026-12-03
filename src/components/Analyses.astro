@@ -1,0 +1,45 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { categories, featured, analyses, phone, note } from "../data/medis";
+---
+<Section id="analyses" rec="R-007" class="section analyses">
+  <div class="container analyses__grid">
+    <div class="analyses__index">
+      <div class="section__head">
+        <h2 class="section__title">Ціни на популярні аналізи</h2>
+        <p class="section__lede">Ціна онлайн на 10% нижча за звичайну. Інші дослідження шукайте за категоріями.</p>
+      </div>
+      <ul class="categories" role="list" aria-label="Категорії аналізів">
+        {categories.map((c) => <li><FutureLink note={note} class="categories__item">{c}</FutureLink></li>)}
+      </ul>
+    </div>
+    <div class="analyses__prices">
+      <article class="price price--lg" data-rec="R-105" data-reveal>
+        <h3 class="price__name">{featured.name}</h3>
+        <p class="price__now"><span class="visually-hidden">Ціна онлайн: </span><span class="price__num tnum">{featured.online}</span> грн</p>
+        <p class="price__meta">
+          <span class="price__label">ціна онлайн</span>
+          <s class="price__old tnum"><span class="visually-hidden">Звичайна ціна: </span>{featured.regular} грн</s>
+          <span class="price__term">{featured.term}</span>
+        </p>
+      </article>
+      <ul class="price-list" role="list">
+        {analyses.map((a, i) => (
+          <li class="price price--row" data-reveal style={`--reveal-delay:${(i + 1) * 80}ms`}>
+            <h3 class="price__name">{a.name}{a.code && <span class="price__code">код {a.code}</span>}</h3>
+            <p class="price__now"><span class="visually-hidden">Ціна онлайн: </span><span class="price__num tnum">{a.online}</span> грн</p>
+            <s class="price__old tnum"><span class="visually-hidden">Звичайна ціна: </span>{a.regular} грн</s>
+            <span class="price__term">{a.term}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="analyses__note" data-rec="R-014">Онлайн-ціна не поєднується з бонусами «СВОЇ».</p>
+      <div class="analyses__actions">
+        <a class="btn btn--primary" href={phone.href} data-rec="R-002"><Icon name="phone" />Не знайшли? Подзвоніть</a>
+        <FutureLink note={note} class="analyses__all">Весь каталог</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>

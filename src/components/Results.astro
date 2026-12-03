@@ -1,0 +1,28 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { telegram, note } from "../data/medis";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const can = ["Результати аналізів завжди під рукою", "Актуальні акції", "Підготовка до аналізів"];
+---
+<Section id="results" rec="R-004" class="section results">
+  <div class="container results__grid">
+    <div class="results__main">
+      <h2 class="section__title">Результати — у Telegram-боті Медіс</h2>
+      <ul class="results__list" role="list" aria-label="Що є в боті">
+        {can.map((c) => <li>{c}</li>)}
+      </ul>
+      <p class="results__always">Бот працює онлайн 24/7.</p>
+      <a class="results__bot" href={telegram.href} rel="noopener" target="_blank">
+        <Icon name="telegram" size={32} />
+        <span>Відкрити {telegram.handle}</span>
+      </a>
+      <p class="results__cabinet">Або увійдіть в <FutureLink note={note}>особистий кабінет</FutureLink></p>
+    </div>
+    <figure class="results__qr">
+      <img src={`${base}/qr-telegram.svg`} width="232" height="232" alt="QR-код Telegram-бота Медіс" loading="lazy" decoding="async" />
+      <figcaption>Наведіть камеру іншого пристрою, щоб відкрити бот</figcaption>
+    </figure>
+  </div>
+</Section>

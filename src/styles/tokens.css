@@ -1,0 +1,78 @@
+/* Hallmark · shape: custom · genre: modern-minimal · theme: custom · job: visit · idea: "Назви 50 населених пунктів, де є Медіс, — головне зображення; кожен блок відповідає «де і як близько»" · vibe: "близько, точно, по-західноукраїнськи спокійно"
+ * paper: #FAFCFB · accent: #C4302A (дія) / #1FA393 (мережа) · display: Fixel Display · body: Fixel Text · hero: темно-бірюзове полотно, H1 + дзвінок, стіна назв міст, три текстові входи · nav: світла закріплена шапка, 6 якорів + телефон · footer: світлий, 4 групи · imagery: none · signature: стіна назв міст і номер телефону дисплейним кеглем
+ * axes: light/grotesk-sans/chromatic-teal · posture: committed (темно-бірюзова поверхня hero/branches/contacts — фірмовий тон, не акцент) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a network-of-places argument is calm rather than provocative; kept the city wall as the hero picture instead of adding a slogan */
+/* Hallmark · dismissed 49 · the hero call label sits in span.nowrap inside .btn, which is white-space: nowrap; at 320px the number is hidden so it never wraps */
+/* Hallmark · dismissed 28a · the QR image in #results is below the fold on every width and hidden under 1024px; the LCP is the hero H1 text */
+/* Hallmark · dismissed 59 · the nine sections are fixed by the approved concept veon-concept sections list (hero to contacts), each carries one client task */
+/* Client design tokens: from design/concept.md (veon-concept colors, fonts; §8.3–8.5). One system, no duplicates. */
+:root {
+  /* colour — concept §8.3 */
+  --color-bg: #FAFCFB;
+  --color-surface: #F1F5F4;
+  --color-text: #0C3B37;
+  --color-dark: #0C3B37;
+  --color-muted: #4F625E;
+  --color-line: #D5DEDB;
+  --color-line-on-dark: #2E5F59;
+  --color-teal: #1FA393;
+  --color-teal-text: #0E7466;
+  --color-teal-on-dark: #7FD6C8;
+  --color-accent: #C4302A;
+  --color-accent-hover: #A9271F;
+  --color-accent-ink: #FAFCFB;
+  --color-brand-red: #EE4036;
+  --color-on-dark: #FAFCFB;
+  --color-focus: #0E7466;
+  --color-focus-on-dark: #7FD6C8;
+
+  /* type — concept §8.4 (390 → 1440) */
+  --font-display: "Fixel Display", "Fixel Fallback", system-ui, sans-serif;
+  --font-body: "Fixel Text", "Fixel Fallback", system-ui, sans-serif;
+  --text-h1: clamp(2.125rem, 1.15rem + 4vw, 4.75rem);
+  --text-section: clamp(1.875rem, 1.45rem + 1.75vw, 3rem);
+  --text-figure: clamp(2.75rem, 1.6rem + 4.7vw, 6rem);
+  --text-price: clamp(2.5rem, 1.9rem + 2.4vw, 4rem);
+  --text-price-sm: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  --text-statement: clamp(1.5rem, 1.1rem + 1.7vw, 2.625rem);
+  --text-title: clamp(1.375rem, 1.25rem + 0.38vw, 1.625rem);
+  --text-city: clamp(1.125rem, 0.93rem + 0.76vw, 1.625rem);
+  --text-body: clamp(1rem, 0.95rem + 0.19vw, 1.125rem);
+  --text-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --text-tiny: 0.8125rem;
+
+  /* space — concept §8.5, 4/8 scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+  --space: clamp(20px, 5vw, 80px);
+  --container: 1360px;
+  --gap: var(--space-5);
+  --section-y: clamp(64px, 3rem + 6vw, 144px);
+  --section-y-change: var(--space-8);
+
+  /* shape */
+  --radius: 8px;
+  --radius-sm: 4px;
+  --header-h: 72px;
+  --control-h: 48px;
+  --control-h-lg: 52px;
+  --bar-h: 64px;
+
+  /* motion — concept §8.8 */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+  --dur-mid: 250ms;
+}
+@media (max-width: 767px) {
+  :root { --header-h: 64px; --dur: 400ms; }
+}

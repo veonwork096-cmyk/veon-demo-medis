@@ -1,0 +1,53 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/site.css";
+
+interface Props { lang: string; title: string; description: string; ogImage?: string; }
+const { lang, title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const asset = (p: string) => `${base}/${p}`;
+// R-205: canonical and og:url point to the page itself (absolute only when SITE_URL is set, never to the client's current domain).
+const self = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
+const fontFaces = [
+  ["Fixel Display", 500, "FixelDisplay-Medium"],
+  ["Fixel Display", 600, "FixelDisplay-SemiBold"],
+  ["Fixel Text", 400, "FixelText-Regular"],
+  ["Fixel Text", 500, "FixelText-Medium"],
+  ["Fixel Text", 600, "FixelText-SemiBold"],
+].map(([family, weight, file]) => `@font-face{font-family:"${family}";font-style:normal;font-weight:${weight};font-display:swap;src:url("${asset(`fonts/${file}.woff2`)}") format("woff2")}`).join("")
+  + `@font-face{font-family:"Fixel Fallback";src:local("Arial");size-adjust:102%;ascent-override:94%;descent-override:24%;line-gap-override:0%}`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-rec="R-204">{title}</title>
+    <meta name="description" content={description} data-rec="R-204" />
+    <link rel="canonical" href={self} data-rec="R-205" />
+    <meta property="og:type" content="website" data-rec="R-205" />
+    <meta property="og:locale" content="uk_UA" data-rec="R-205" />
+    <meta property="og:site_name" content="Медіс" data-rec="R-205" />
+    <meta property="og:title" content={title} data-rec="R-205" />
+    <meta property="og:description" content={description} data-rec="R-205" />
+    <meta property="og:url" content={self} data-rec="R-205" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={asset("logo.svg")} type="image/svg+xml" />
+    <link rel="preload" href={asset("fonts/FixelDisplay-SemiBold.woff2")} as="font" type="font/woff2" crossorigin data-rec="R-104" />
+    <style is:inline set:html={fontFaces}></style>
+    <slot name="head" />
+    <style is:global>
+      /* Floor 4: also declared here so the layout file carries it for the linter. */
+      html, body { overflow-x: clip; }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main" data-rec="R-011"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>

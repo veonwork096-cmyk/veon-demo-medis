@@ -1,0 +1,25 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { clinics, email, note } from "../data/medis";
+---
+<Section id="doctors" rec="R-013" class="section doctors">
+  <div class="container doctors__grid">
+    <div class="doctors__intro">
+      <h2 class="section__title">Лікарям і клінікам</h2>
+      <p class="section__lede">Електронні скерування до лабораторії і співпраця з медичними закладами.</p>
+      <ul class="doctors__links" role="list">
+        <li><FutureLink note={note}>Електронні скерування</FutureLink></li>
+        <li><FutureLink note={note}>Співпраця</FutureLink></li>
+      </ul>
+      <a class="text-link" href={email.href}><Icon name="mail" />{email.display}</a>
+    </div>
+    <div class="doctors__clinics">
+      <h3 class="doctors__caption">Клініки, які працюють з Медіс</h3>
+      <ul class="clinics" role="list">
+        {clinics.map((c) => <li class="clinic"><span class="clinic__name">{c.name}</span><span class="clinic__town">{c.town}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,50 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { phone, telegram, cities, lvivBranches } from "../data/medis";
+
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+// The wall shows the first names (Lviv first); CSS trims it to three rows on desktop, two on a phone.
+// The full list of 50 lives in #branches.
+const wall = cities.slice(1, 26);
+const entries = [
+  { href: "#analyses", label: "Знайти аналіз", rec: "R-007" },
+  { href: "#home-visit", label: "Медсестра додому", rec: "R-003" },
+  { href: "#results", label: "Результати", rec: "R-004" },
+];
+---
+<Section id="hero" rec="R-001,R-009" class="hero is-dark">
+  <div class="container hero__grid">
+    <h1 class="hero__title" data-rec="R-204">{h1}</h1>
+    <div class="hero__aside">
+      <p class="hero__lede">Понад 800 видів досліджень у відділенні поруч або вдома, коли медсестра приїжджає до вас.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg hero__call" href={phone.href} data-rec="R-002">
+          <Icon name="phone" />
+          <span class="nowrap">Подзвонити <span class="hero__call-num">{phone.display}</span></span>
+        </a>
+        <p class="hero__free">Дзвінок безкоштовний</p>
+        <a class="text-link text-link--dark hero__tg" href={telegram.href} rel="noopener" target="_blank" data-rec="R-004">
+          <Icon name="telegram" />
+          <span>Telegram-бот {telegram.handle}</span>
+        </a>
+      </div>
+    </div>
+    <ul class="hero__wall" role="list" aria-label="Населені пункти з відділеннями Медіс">
+      <li class="hero__city hero__city--main" style="--i:0">Львів <span class="hero__city-count">{lvivBranches} відділення</span></li>
+      {wall.map((c, i) => <li class="hero__city" style={`--i:${i + 1}`}>{c}</li>)}
+      <li class="hero__city hero__city--more" style={`--i:${wall.length + 1}`}>
+        <a class="hero__more" href="#branches"><span>Усі населені пункти</span><Icon name="arrow" size={18} /></a>
+      </li>
+    </ul>
+    <nav class="hero__entries" aria-label="Що потрібно зробити">
+      {entries.map((e) => (
+        <a class="entry" href={e.href} data-rec={e.rec}>
+          <span class="entry__label">{e.label}</span>
+          <Icon name="arrow" size={28} class="entry__arrow" />
+        </a>
+      ))}
+    </nav>
+  </div>
+</Section>

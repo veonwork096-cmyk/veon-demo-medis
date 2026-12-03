@@ -1,0 +1,14 @@
+---
+import Section from "./Section.astro";
+import { legal } from "../data/medis";
+---
+<Section id="trust" rec="R-013" class="section trust">
+  <div class="container">
+    <h2 class="trust__statement">1 000 000 досліджень уже зроблено. 350 000 клієнтів щороку. Понад 800 видів досліджень.</h2>
+    <dl class="trust__facts">
+      <div><dt>Підприємство</dt><dd>{legal.fullName}</dd></div>
+      <div><dt>Код ЄДРПОУ</dt><dd class="tnum">{legal.edrpou}</dd></div>
+      <div><dt>Ліцензія</dt><dd>{legal.license}</dd></div>
+    </dl>
+  </div>
+</Section>

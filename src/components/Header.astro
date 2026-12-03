@@ -1,0 +1,66 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phone, telegram, email, note } from "../data/medis";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const links = [
+  { href: "#analyses", label: "Аналізи" },
+  { href: "#home-visit", label: "Додому" },
+  { href: "#branches", label: "Відділення" },
+  { href: "#results", label: "Результати" },
+  { href: "#doctors", label: "Лікарям" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-rec="R-006">
+  <div class="container site-header__inner">
+    <a class="brand" href="#hero" aria-label="Медіс — на початок сторінки">
+      <img src={`${base}/logo.svg`} width="36" height="36" alt="" />
+      <span class="brand__name" aria-hidden="true">Медіс</span>
+    </a>
+    <nav class="nav" aria-label="Розділи сторінки">
+      <ul class="nav__list" role="list">
+        {links.map((l) => <li><a class="nav__link" href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="header-phone" href={phone.href} aria-label={`Подзвонити: ${phone.display}, безкоштовно`} data-rec="R-002">
+        <Icon name="phone" />
+        <span class="header-phone__num">{phone.display}</span>
+      </a>
+      <FutureLink note={note} class="header-login">Увійти</FutureLink>
+      <details class="menu" data-menu>
+        <summary class="menu__toggle">
+          <Icon name="menu" class="menu__open" size={24} />
+          <Icon name="close" class="menu__close" size={24} />
+          <span class="visually-hidden">Меню</span>
+        </summary>
+        <div class="menu__panel">
+          <ul class="menu__list" role="list">
+            {links.map((l) => <li><a class="menu__link" href={l.href}>{l.label}</a></li>)}
+          </ul>
+          <ul class="menu__extra" role="list">
+            <li><a class="menu__contact" href={telegram.href} rel="noopener" target="_blank"><Icon name="telegram" />Telegram-бот</a></li>
+            <li><a class="menu__contact" href={email.href}><Icon name="mail" />{email.display}</a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  if (menu) {
+    menu.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest(".menu__link")) menu.open = false;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+  }
+</script>

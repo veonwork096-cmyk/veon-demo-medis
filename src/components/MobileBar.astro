@@ -1,0 +1,20 @@
+---
+import Icon from "./Icon.astro";
+import { phone, telegram } from "../data/medis";
+---
+<nav class="mobile-bar" aria-label="Швидкі дії" data-mobile-bar data-rec="R-002,R-004">
+  <a class="mobile-bar__item mobile-bar__item--call" href={phone.href}><Icon name="phone" size={22} /><span>Подзвонити</span></a>
+  <a class="mobile-bar__item" href={telegram.href} rel="noopener" target="_blank"><Icon name="telegram" size={22} /><span>Telegram</span></a>
+  <a class="mobile-bar__item" href="#analyses"><Icon name="list" size={22} /><span>Аналізи</span></a>
+  <a class="mobile-bar__item" href="#branches"><Icon name="arrow-down" size={22} /><span>Відділення</span></a>
+</nav>
+
+<script>
+  // Effect 5: the bar slides in once the hero has left the screen (phones only, CSS hides it from 768px).
+  const bar = document.querySelector<HTMLElement>("[data-mobile-bar]");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    bar.classList.add("is-armed");
+    new IntersectionObserver(([e]) => bar.classList.toggle("is-shown", !e.isIntersecting), { threshold: 0 }).observe(hero);
+  }
+</script>

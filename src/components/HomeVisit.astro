@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { homeVisit, phone, telegram } from "../data/medis";
+const who = ["Дітям", "Людям похилого віку", "Тим, кому важко пересуватися", "Людям з насиченим графіком"];
+---
+<Section id="home-visit" rec="R-003" class="section is-surface home-visit">
+  <div class="container home-visit__grid">
+    <div class="home-visit__main">
+      <h2 class="section__title">Медсестра приїде додому</h2>
+      <dl class="visit-prices">
+        <div class="visit-prices__item">
+          <dt>Львів</dt>
+          <dd><span class="visit-prices__num tnum">{homeVisit.lviv}</span> грн</dd>
+        </div>
+        <div class="visit-prices__item">
+          <dt>Львівська область</dt>
+          <dd><span class="visit-prices__num tnum">{homeVisit.region}</span> грн</dd>
+        </div>
+      </dl>
+      <p class="visit-taxi">Окремо оплачується таксі для медсестри в обидва боки.</p>
+      <div class="home-visit__actions">
+        <a class="btn btn--primary" href={phone.href} data-rec="R-002"><Icon name="phone" />Подзвонити</a>
+        <a class="btn btn--secondary" href={telegram.href} rel="noopener" target="_blank" data-rec="R-004"><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+      <details class="disclosure">
+        <summary class="disclosure__summary"><span>Що входить у ціну і як з таксі</span><Icon name="arrow-down" class="disclosure__icon" /></summary>
+        <div class="disclosure__body">
+          <p>Ціна — це виклик медсестри до вас додому: {homeVisit.lviv} грн у Львові, {homeVisit.region} грн у Львівській області. Таксі для медсестри туди й назад оплачується окремо. Виклик замовляється телефоном.</p>
+        </div>
+      </details>
+    </div>
+    <div class="home-visit__side">
+      <h3 class="home-visit__subtitle">Кому зручно</h3>
+      <ul class="who" role="list">
+        {who.map((w) => <li>{w}</li>)}
+      </ul>
+      <p class="home-visit__route">Ви дзвоните, ми узгоджуємо час і перелік аналізів, медсестра бере біоматеріал удома.</p>
+    </div>
+  </div>
+</Section>

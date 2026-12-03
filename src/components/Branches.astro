@@ -1,0 +1,25 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { cities, lvivBranches, phone, note } from "../data/medis";
+const others = cities.slice(1);
+---
+<Section id="branches" class="section is-dark branches">
+  <div class="container">
+    <div class="branches__head">
+      <h2 class="section__title">Відділення у 50 населених пунктах</h2>
+      <p class="branches__lviv"><span class="branches__lviv-city">Львів</span> <span class="branches__lviv-count">{lvivBranches} відділення</span></p>
+    </div>
+    <ul class="branches__list" role="list" aria-label="Населені пункти з відділеннями, крім Львова" data-reveal>
+      {others.map((c) => <li>{c}</li>)}
+    </ul>
+    <div class="branches__foot">
+      <p class="branches__hint">Не знаєте, яке відділення ближче? Підкажемо телефоном.</p>
+      <div class="branches__actions">
+        <a class="btn btn--primary" href={phone.href} data-rec="R-002"><Icon name="phone" />Подзвонити</a>
+        <FutureLink note={note} class="branches__map">Карта відділень</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Analyses from "../components/Analyses.astro";
+import HomeVisit from "../components/HomeVisit.astro";
+import Branches from "../components/Branches.astro";
+import Results from "../components/Results.astro";
+import Benefits from "../components/Benefits.astro";
+import Doctors from "../components/Doctors.astro";
+import Trust from "../components/Trust.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { cities, phone, email, telegram, legal } from "../data/medis";
+
+// veon-concept: h1 exactly, sections in order (design/concept.md).
+const h1 = "Медіс — мережа медичних лабораторій у 50 населених пунктах Заходу України";
+const title = "Медіс — медичні лабораторії Львова і Заходу України";
+const description = "Понад 800 видів досліджень у 50 населених пунктах Заходу України. Онлайн-ціна −10%, виклик медсестри додому. 0 800 50 17 50.";
+
+// R-206: schema.org from veon/client.json only (company.contacts, C-004, C-006).
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["MedicalOrganization", "MedicalBusiness"],
+      "@id": "#organization",
+      name: "Медіс",
+      legalName: legal.fullName,
+      ...(pageUrl ? { url: pageUrl } : {}),
+      telephone: phone.display,
+      email: email.display,
+      address: { "@type": "PostalAddress", postalCode: legal.postalCode, addressLocality: legal.city, streetAddress: legal.street, addressCountry: "UA" },
+      areaServed: cities.map((name) => ({ "@type": "Place", name })),
+      sameAs: [telegram.href],
+    },
+    {
+      "@type": "WebSite",
+      name: "Медіс",
+      inLanguage: "uk",
+      ...(pageUrl ? { url: pageUrl } : {}),
+      publisher: { "@id": "#organization" },
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="R-206" is:inline set:html={JSON.stringify(ld)}></script>
+  <Header slot="header" />
+  <Hero h1={h1} />
+  <Analyses />
+  <HomeVisit />
+  <Branches />
+  <Results />
+  <Benefits />
+  <Doctors />
+  <Trust />
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

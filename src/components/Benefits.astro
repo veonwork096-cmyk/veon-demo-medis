@@ -1,0 +1,30 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { note } from "../data/medis";
+---
+<Section id="benefits" rec="R-014" class="section is-surface benefits">
+  <div class="container">
+    <h2 class="section__title benefits__title">Знижка онлайн або бонуси «СВОЇ»</h2>
+    <div class="benefits__grid">
+      <div class="benefit benefit--online">
+        <p class="benefit__figure" aria-hidden="true">−10%</p>
+        <h3 class="benefit__name">Ціна онлайн</h3>
+        <p>Аналізи, замовлені онлайн, коштують на 10% менше.</p>
+        <FutureLink note={note}>Замовити онлайн</FutureLink>
+      </div>
+      <div class="benefit benefit--svoi">
+        <h3 class="benefit__name">Програма лояльності «СВОЇ»</h3>
+        <p>Накопичуйте бонуси за кожне замовлення в лабораторії Медіс та користуйтеся ними під час наступних візитів.</p>
+        <FutureLink note={note}>Умови програми</FutureLink>
+      </div>
+    </div>
+    <div class="benefits__foot">
+    <p class="benefits__rule">Онлайн-знижка і бонуси не поєднуються: на онлайн-замовлення бонуси «СВОЇ» не нараховуються.</p>
+    <ul class="benefits__more" role="list">
+      <li><FutureLink note={note}>Акції</FutureLink></li>
+      <li><FutureLink note={note}>Подарункові сертифікати</FutureLink></li>
+    </ul>
+    </div>
+  </div>
+</Section>
